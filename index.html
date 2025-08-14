@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Independence Day</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* Waving Flag */
+  .flag {
+    width: 250px;
+    height: 150px;
+    background: linear-gradient(to bottom, #FF9933 33%, white 33%, white 66%, #138808 66%);
+    position: relative;
+    margin: 0 auto;
+    animation: wave 3s infinite linear;
+    border: 1px solid #000;
+  }
+  .flag::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/1/17/Ashoka_Chakra.svg') no-repeat center/contain;
+    transform: translate(-50%, -50%);
+  }
+  @keyframes wave {
+    0% { transform: rotate(0deg) skewY(0deg); }
+    25% { transform: rotate(1deg) skewY(1deg); }
+    50% { transform: rotate(0deg) skewY(0deg); }
+    75% { transform: rotate(-1deg) skewY(-1deg); }
+    100% { transform: rotate(0deg) skewY(0deg); }
+  }
+
+  /* Glowing Text */
+  h1 {
+    font-size: 2.2em;
+    color: #000;
+    text-shadow: 0 0 5px #FF9933, 0 0 10px #FF9933, 0 0 20px #138808;
+    animation: glow 1.5s infinite alternate;
+    margin-top: 20px;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #FF9933, 0 0 10px #FF9933, 0 0 20px #138808; }
+    to { text-shadow: 0 0 10px #138808, 0 0 20px #FF9933, 0 0 30px #138808; }
+  }
+
+  h2 {
+    margin-top: 10px;
+    font-size: 1.4em;
+    animation: float 2s infinite ease-in-out;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .input-box {
+    margin-top: 15px;
+  }
+  input {
+    padding: 8px;
+    border: 2px solid #FF9933;
+    border-radius: 6px;
+    font-size: 16px;
+    width: 65%;
+  }
+  button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #FF9933;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 8px;
+    color: white;
+  }
+  button:hover {
+    background: #e68a00;
+  }
+  .link-box {
+    margin-top: 10px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 5px;
+    word-break: break-word;
+    border: 1px solid #FF9933;
+  }
+</style>
+</head>
+<body>
+
+<div class="flag"></div>
+
+<h1>🇮🇳 Happy Independence Day 🇮🇳</h1>
+<h2 id="wishText"></h2>
+
+<div class="input-box">
+  <input type="text" id="nameInput" placeholder="अपना नाम लिखें">
+  <br>
+  <button onclick="generateLink()">Link Generate</button>
+</div>
+
+<div id="linkArea" style="display:none;">
+  <div class="link-box" id="generatedLink"></div>
+  <button onclick="copyLink()">Copy Link</button>
+  <button onclick="shareWhatsApp()">Share on WhatsApp</button>
+</div>
+
+<script>
+function getQueryParam(param) {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
+}
+
+function setGreeting() {
+  const name = getQueryParam("name");
+  if (name) {
+    document.getElementById("wishText").textContent = `🇮🇳 ${decodeURIComponent(name)} की ओर से Happy Independence Day 🇮🇳`;
+  }
+}
+
+function generateLink() {
+  const name = document.getElementById("nameInput").value.trim();
+  if (!name) {
+    alert("कृपया नाम लिखें");
+    return;
+  }
+  const baseUrl = window.location.origin + window.location.pathname;
+  const link = `${baseUrl}?name=${encodeURIComponent(name)}`;
+  document.getElementById("generatedLink").textContent = link;
+  document.getElementById("linkArea").style.display = "block";
+  document.getElementById("wishText").textContent = `🇮🇳 ${name} की ओर से Happy Independence Day 🇮🇳`;
+}
+
+function copyLink() {
+  const link = document.getElementById("generatedLink").textContent;
+  navigator.clipboard.writeText(link).then(() => alert("Link copied!"));
+}
+
+function shareWhatsApp() {
+  const link = document.getElementById("generatedLink").textContent;
+  const name = document.getElementById("nameInput").value.trim();
+  const message = `🇮🇳 Happy Independence Day ${name ? "(" + name + " की ओर से)" : ""} \n${link}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank");
+}
+
+setGreeting();
+</script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '5873bb8f80b7f2852130ce9841f857a0',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/5873bb8f80b7f2852130ce9841f857a0/invoke.js"></script>
